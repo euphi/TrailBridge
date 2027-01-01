@@ -16,11 +16,11 @@ firmware has to evaluate the new part. Change both only together.
 |---|---|
 | Navigation from OsmAnd (maneuvers, street names, lanes, remaining distance and time) | ridden, in v0.4.4 |
 | GPS position and time of day for the BikeComputer | in v0.4.4; setting the clock was not checked separately |
-| GPX navigation, elevation profile of the route ahead (rolling window, climb in it announced over its whole extent), test ride, Navi mode, mode selection | in v0.5.0; only tested with the test ride and the simulator build of the firmware, no real ride yet |
+| GPX navigation, elevation profile of the route ahead (rolling window, climb in it announced over its whole extent), test ride, Navi mode, mode selection | in v0.5.0; GPX navigation and elevation profile on one real ride (2027-01-01, 26 km) |
 | Height above sea level in the position frame (`MSL_ALTITUDE_DM`, Android 14+) | in v0.5.0 |
-| Route overview: destination, waypoints (`wpt`) and climbs of the GPX route for reading | in v0.5.0, app side only checked with unit tests; the firmware evaluates it and shows it on a screen of its own (on `main` of the BikeComputer repo, untested on the device), see [FIRMWARE-OVERVIEW.en.md](FIRMWARE-OVERVIEW.en.md) |
+| Route overview: destination, waypoints (`wpt`) and climbs of the GPX route for reading | in v0.5.0, app side only checked with unit tests; the firmware evaluates it and shows it on a screen of its own (on `main` of the BikeComputer repo, received on one ride, 2027-01-01), see [FIRMWARE-OVERVIEW.en.md](FIRMWARE-OVERVIEW.en.md) |
 | English interface (default) and German, depending on the phone's language; also the texts to the BikeComputer | in v0.5.0 |
-| Planned routes: auto-download from the BikeLog service, import into OsmAnd, "Start in OsmAnd" | in v0.5.1-rc1; fetching, OsmAnd import and start tried on the device, round trips only briefly |
+| Planned routes: auto-download from the BikeLog service, import into OsmAnd, "Start in OsmAnd" | in v0.5.1-rc1; fetching and OsmAnd import tried on the device. The start did not last with the display off (ride 2027-01-01); since rc5 OsmAnd is brought to the front for it -- not checked on the device yet |
 | Ending itself when idle (no BikeComputer connected; navi mode only without real movement; 30 min by default, adjustable): saves GPS and battery | in v0.5.1-rc3; tested with unit tests only, not on the device yet |
 | F-Droid | v0.5.0 submitted as a PR to fdroiddata, see [FDROID.en.md](FDROID.en.md) |
 

@@ -1,5 +1,5 @@
 • Planned routes: fetches the route marked in your BikeLog service (at start, then every 15 min, never during a navigation)
-• Also puts it into OsmAnd's track list; "Start in OsmAnd" starts the navigation there at once
+• Also puts it into OsmAnd's track list; "Start in OsmAnd" opens OsmAnd and starts navigating
 • Notification for a new route; network only with an address entered
 • GPX navigation: "straight on" is shown
 • Energy saving: ends itself after 30 min without a BikeComputer, adjustable

@@ -156,7 +156,9 @@
     <string name="planned_check">Check</string>
     <string name="planned_start_osmand">Start in OsmAnd</string>
     <string name="planned_osmand_started">Route %1$s started in OsmAnd</string>
-    <string name="planned_osmand_failed">OsmAnd did not start the route (not connected?)</string>
+    <string name="planned_osmand_opening">Opening OsmAnd …</string>
+    <string name="planned_osmand_not_visible">OsmAnd\'s map did not show, navigation not started. Close any menus in OsmAnd and try again.</string>
+    <string name="planned_osmand_failed">OsmAnd did not start the route. Is TrailBridge switched on under Plugins in OsmAnd?</string>
     <string name="planned_url_hint">Service address, e.g. https://bikelog.example</string>
     <string name="planned_save">Save and check</string>
     <string name="planned_off">Off -- enter the address.</string>

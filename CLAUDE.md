@@ -67,7 +67,7 @@ für TrailBridge liegt hier, nicht im BikeComputer-Repo (dessen
   echte Sensoren, noch nicht gebaut). Firmware-Seite: Parser +
   `SimSensors::feedFromTrailBridge()` im TRGB-BikeComputer-Repo (auf `main`),
   nur der BC_SIM-Build speist ein. Bisher nur mit Testfahrt und
-  Simulator-Build getestet, noch keine echte Fahrt.
+  Simulator-Build getestet; GPX-Navigation und Profil seit 2027-01-01 auch auf einer echten Fahrt.
 
 - **Streckenübersicht (in v0.5.0, Stand 2026-10-15):** vierter
   BLE-Service, nur lesbar (`RouteOverview`, `OverviewFrameEncoder`, PROTOCOL.md
@@ -77,7 +77,7 @@ für TrailBridge liegt hier, nicht im BikeComputer-Repo (dessen
   Ankern der Übersicht. Die Restzeit kommt aus den Zeitstempeln der GPX, wenn sie
   welche hat (`RouteTimes`), sonst aus der aktuellen Geschwindigkeit. Nur mit
   Unit-Tests geprüft. Firmware-Seite auf `main` im TRGB-BikeComputer-Repo
-  (`RouteOverview`/`RouteMonitor`, Screen `RimRidgeRoute`), am Gerät ungetestet --
+  (`RouteOverview`/`RouteMonitor`, Screen `RimRidgeRoute`), auf einer Fahrt empfangen (2027-01-01) --
   Referenz in [`FIRMWARE-OVERVIEW.md`](FIRMWARE-OVERVIEW.md).
 
 - **Geplante Routen (in v0.5.1-rc1, Stand 2026-10-23):** Auto-Download vom
@@ -89,6 +89,9 @@ für TrailBridge liegt hier, nicht im BikeComputer-Repo (dessen
   AIDL `importGpx` in OsmAnds Track-Liste, und "In OsmAnd starten" ruft `navigateGpx`
   (`passWholeRoute=true`, sonst gilt eine Rundstrecke am Start als erreicht; die Dateien
   gehen per FileProvider, ein Roh-String sprengt bei langen Tracks den Binder-Puffer).
+  `navigateGpx` nur, wenn OsmAnds Karte sichtbar ist (`AppInfoParams.isMapVisible()`, `OsmAndStarter`):
+  OsmAnd startet seinen Standortdienst nur im Vordergrund, sonst fehlt ihm bei dunklem Display die
+  Position. Die Activity holt OsmAnd dafür vorher per Launch-Intent nach vorn.
   Vertrag und Gegenstück: `doc/LOGSERVICE.md` ("Routes for TrailBridge") im
   BikeComputer-Repo. Erste Netzwerk-Funktion der App (`INTERNET`, Klartext-HTTP erlaubt).
 

@@ -234,9 +234,29 @@ public class OsmAndLink {
         }
     }
 
+    /** Opens OsmAnd or brings it back to the front; null if it is not installed. */
+    public Intent launchIntent() {
+        String pkg = findInstalledOsmAnd();
+        return pkg == null ? null : appContext.getPackageManager().getLaunchIntentForPackage(pkg);
+    }
+
+    /** Whether OsmAnd's map is on the screen right now (false as well when not connected). Any thread. */
+    public boolean isMapVisible() {
+        IOsmAndAidlInterface i = iface;
+        if (i == null) return false;
+        try {
+            AppInfoParams info = i.getAppInfo();
+            return info != null && info.isMapVisible();
+        } catch (Exception e) {
+            Log.w(TAG, "getAppInfo failed", e);
+            return false;
+        }
+    }
+
     /**
      * Starts a navigation along a GPX file in OsmAnd (AIDL navigateGpx), without OsmAnd asking first and
      * replacing a navigation that is running. Same transfer and threading as {@link #importGpx}.
+     * Only while OsmAnd's map is visible, see {@link OsmAndStarter}.
      *
      * @return false if OsmAnd is not connected or did not start
      */

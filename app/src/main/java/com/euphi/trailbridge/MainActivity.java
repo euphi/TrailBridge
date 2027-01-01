@@ -249,7 +249,12 @@ public class MainActivity extends AppCompatActivity implements TrailBridgeServic
             if (service != null) service.checkPlannedRoute();
         });
         plannedStartOsmandButton.setOnClickListener(v -> {
-            if (service != null) service.startRouteInOsmAnd();
+            if (service == null) return;
+            // OsmAnd to the front first -- only we, being visible, may do that. The service then waits
+            // for the map and starts the navigation (OsmAndStarter).
+            Intent osmand = service.osmAndLaunchIntent();
+            if (osmand != null) startActivity(osmand);
+            service.startRouteInOsmAnd();
         });
         applyPlannedExpanded();
     }

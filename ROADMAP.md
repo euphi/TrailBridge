@@ -16,11 +16,11 @@ die Firmware muss den neuen Teil auswerten. Beides nur gemeinsam ändern.
 |---|---|
 | Navigation aus OsmAnd (Manöver, Straßennamen, Fahrspuren, Restdistanz und -zeit) | gefahren, in v0.4.4 |
 | GPS-Position und Uhrzeit für den BikeComputer | in v0.4.4; das Stellen der Uhr wurde nicht einzeln geprüft |
-| GPX-Navigation, Höhenprofil der Strecke voraus (rollendes Fenster, Anstieg darin mit ganzer Ausdehnung angesagt), Testfahrt, Navi-Modus, Moduswahl | in v0.5.0; nur mit der Testfahrt und dem Simulator-Build der Firmware getestet, noch keine echte Fahrt |
+| GPX-Navigation, Höhenprofil der Strecke voraus (rollendes Fenster, Anstieg darin mit ganzer Ausdehnung angesagt), Testfahrt, Navi-Modus, Moduswahl | in v0.5.0; GPX-Navigation und Höhenprofil eine echte Fahrt gefahren (2027-01-01, 26 km) |
 | Höhe über dem Meeresspiegel im Positions-Frame (`MSL_ALTITUDE_DM`, Android 14+) | in v0.5.0 |
-| Streckenübersicht: Ziel, Wegpunkte (`wpt`) und Anstiege der GPX-Route zum Lesen | in v0.5.0, App-Seite nur mit Unit-Tests geprüft; die Firmware wertet sie aus und zeigt sie auf einem eigenen Screen (auf `main` des BikeComputer-Repos, am Gerät ungetestet), siehe [FIRMWARE-OVERVIEW.md](FIRMWARE-OVERVIEW.md) |
+| Streckenübersicht: Ziel, Wegpunkte (`wpt`) und Anstiege der GPX-Route zum Lesen | in v0.5.0, App-Seite nur mit Unit-Tests geprüft; die Firmware wertet sie aus und zeigt sie auf einem eigenen Screen (auf `main` des BikeComputer-Repos, auf einer Fahrt empfangen, 2027-01-01), siehe [FIRMWARE-OVERVIEW.md](FIRMWARE-OVERVIEW.md) |
 | Englische Oberfläche (Standard) und Deutsch, je nach Sprache des Handys; auch die Texte an den BikeComputer | in v0.5.0 |
-| Geplante Routen: Auto-Download vom BikeLog-Dienst, Import in OsmAnd, "In OsmAnd starten" | in v0.5.1-rc1; Abruf, OsmAnd-Import und -Start am Gerät ausprobiert, Rundstrecken nur kurz |
+| Geplante Routen: Auto-Download vom BikeLog-Dienst, Import in OsmAnd, "In OsmAnd starten" | in v0.5.1-rc1; Abruf und OsmAnd-Import am Gerät ausprobiert. Der Start hielt bei dunklem Display nicht (Fahrt 2027-01-01), seit rc5 kommt OsmAnd dafür nach vorn -- am Gerät noch nicht geprüft |
 | Selbst beenden bei Leerlauf (kein BikeComputer verbunden; Navi-Modus nur ohne echte Bewegung; Standard 30 Min., einstellbar): spart GPS und Akku | in v0.5.1-rc3; nur mit Unit-Tests geprüft, am Gerät noch nicht |
 | F-Droid | v0.5.0 als PR bei fdroiddata eingereicht, siehe [FDROID.md](FDROID.md) |
 

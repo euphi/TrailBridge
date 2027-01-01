@@ -2,8 +2,9 @@
 
 *[English version below.](#trailbridge-051----release-notes-english)*
 
-Gegenüber 0.5.0. Vorabversionen: `v0.5.1-rc1`, `v0.5.1-rc2`, `v0.5.1-rc3`, `v0.5.1-rc4`. Abruf, OsmAnd-Import und -Start sind am
-Gerät ausprobiert; eine echte Fahrt mit den GPX-Funktionen der 0.5.0 steht weiter aus.
+Gegenüber 0.5.0. Vorabversionen: `v0.5.1-rc1`, `v0.5.1-rc2`, `v0.5.1-rc3`, `v0.5.1-rc4`,
+`v0.5.1-rc5`. Abruf und OsmAnd-Import sind am Gerät ausprobiert, die GPX-Funktionen der 0.5.0 sind
+eine erste echte Fahrt gefahren (01.01.2027).
 
 ## Neu
 
@@ -41,6 +42,13 @@ Gerät ausprobiert; eine echte Fahrt mit den GPX-Funktionen der 0.5.0 steht weit
 
 ## Behoben
 
+- **"In OsmAnd starten" hält auch bei ausgeschaltetem Display** (rc5). OsmAnd startet seinen
+  Standortdienst nur, solange es im Vordergrund ist; Android lässt das aus dem Hintergrund nicht zu.
+  TrailBridge schickte den Startbefehl aber, während es selbst vorn war: OsmAnd navigierte zwar,
+  bekam bei dunklem Display aber keine Position mehr ("GPS-Signal verloren", auf einer Fahrt
+  28 Aussetzer in einer halben Stunde). War die OsmAnd-Karte noch gar nicht geöffnet, passierte
+  nichts. Jetzt holt TrailBridge OsmAnd nach vorn, wartet, bis die Karte zu sehen ist, und
+  startet dann. Klappt das nicht, sagt es eine Einblendung über OsmAnd.
 - **Alter des GPS-Fixes beim Heartbeat** (rc4). PROTOCOL.md verspricht, `FIX_AGE_MS` werde bei
   jedem Senden neu berechnet; der Heartbeat schickte aber die Bytes des letzten Frames unverändert
   noch einmal. Fällt das GPS aus (Tunnel), sah der BikeComputer so einen ewig frischen Fix und
@@ -73,16 +81,18 @@ Gerät ausprobiert; eine echte Fahrt mit den GPX-Funktionen der 0.5.0 steht weit
 
 ## Bekannte Lücken
 
-- Noch keine echte Fahrt mit GPX-Navigation und Höhenprofil.
-- Firmware-Seite der Streckenübersicht ist am Gerät ungetestet ([FIRMWARE-OVERVIEW.md](FIRMWARE-OVERVIEW.md)).
+- GPX-Navigation, Höhenprofil und Streckenübersicht: erst eine echte Fahrt (26 km, Abweichungen von
+  der Route erkannt; Profil und Übersicht kamen in der Firmware an).
+- Selbst beenden bei Leerlauf ist am Gerät noch nicht geprüft.
 - Die BLE-Adresse von TrailBridge wird in der Firmware nicht fest gepinnt.
 
 ---
 
 # TrailBridge 0.5.1 -- Release Notes (English)
 
-Changes since 0.5.0. Pre-releases: `v0.5.1-rc1`, `v0.5.1-rc2`, `v0.5.1-rc3`, `v0.5.1-rc4`. Fetching, the OsmAnd import and start have
-been tried on the device; a real ride with 0.5.0's GPX features is still to come.
+Changes since 0.5.0. Pre-releases: `v0.5.1-rc1`, `v0.5.1-rc2`, `v0.5.1-rc3`, `v0.5.1-rc4`,
+`v0.5.1-rc5`. Fetching and the OsmAnd import have been tried on the device, and 0.5.0's GPX features
+have been on a first real ride (2027-01-01).
 
 ## New
 
@@ -118,6 +128,12 @@ been tried on the device; a real ride with 0.5.0's GPX features is still to come
 
 ## Fixed
 
+- **"Start in OsmAnd" now lasts with the display off** (rc5). OsmAnd starts its location service only
+  while it is in the foreground; Android does not allow it from the background. TrailBridge, however,
+  sent the start command while it was in front itself: OsmAnd did navigate, but got no position any
+  more with the display off ("GPS signal lost", 28 dropouts in half an hour on one ride). With
+  OsmAnd's map not opened yet, nothing happened at all. Now TrailBridge brings OsmAnd to the front,
+  waits until the map is visible and then starts. If that fails, a message on top of OsmAnd says so.
 - **Age of the GPS fix on the heartbeat** (rc4). PROTOCOL.md promises that `FIX_AGE_MS` is
   computed afresh on every send; the heartbeat, however, repeated the bytes of the last frame as
   they were. When the GPS dropped out (tunnel), the BikeComputer saw a fix that stayed fresh for
@@ -150,6 +166,7 @@ been tried on the device; a real ride with 0.5.0's GPX features is still to come
 
 ## Known gaps
 
-- No real ride with GPX navigation and elevation profile yet.
-- Firmware side of the route overview is untested on the device ([FIRMWARE-OVERVIEW.md](FIRMWARE-OVERVIEW.md)).
+- GPX navigation, elevation profile and route overview: only one real ride so far (26 km, leaving the
+  route was detected; profile and overview arrived in the firmware).
+- The idle stop has not been checked on the device yet.
 - TrailBridge's BLE address is not pinned in the firmware.

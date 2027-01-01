@@ -19,6 +19,7 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
@@ -165,6 +166,7 @@ public class TrailBridgeService extends Service
     // ---- Geplante Routen (BikeLog) ----
     // Eigener Thread: ein haengendes Netz soll das Parsen einer GPX nicht aufhalten.
     private final ExecutorService netWorker = Executors.newSingleThreadExecutor();
+    private boolean osmAndStarting = false;     // main thread only
     private final Runnable plannedTick = this::onPlannedTick;
     private boolean plannedCheckRunning = false;
     // elapsedRealtime der letzten Abfrage; zu Beginn "lange her", damit gleich die erste kommt.
@@ -887,33 +889,77 @@ public class TrailBridgeService extends Service
         }
     }
 
+    /** To bring OsmAnd to the front before {@link #startRouteInOsmAnd()}; null if it is not installed. */
+    @Nullable
+    public Intent osmAndLaunchIntent() {
+        return osmAndLink.launchIntent();
+    }
+
     /**
-     * Starts the loaded route as a navigation in OsmAnd, right away. OsmAnd's data then reaches the
-     * BikeComputer, so a navigation or test ride of our own ends (it would take precedence).
+     * Starts the loaded route as a navigation in OsmAnd as soon as OsmAnd's map is in front (the activity
+     * has just opened it, see {@link OsmAndStarter} for why). OsmAnd's data then reaches the BikeComputer,
+     * so a navigation or test ride of our own ends (it would take precedence).
      */
     public void startRouteInOsmAnd() {
         GpxRoute r = route;
-        if (r == null) return;
+        if (r == null || osmAndStarting) return;
+        osmAndStarting = true;
         String name = r.name.isEmpty() ? getString(R.string.route_default_name) : r.name;
+        publishPlannedStatus(getString(R.string.planned_osmand_opening), false);
         netWorker.execute(() -> {
-            boolean ok = false;
+            OsmAndStarter.Result result = OsmAndStarter.Result.REFUSED;
             try {
                 byte[] data = Files.readAllBytes(new File(getFilesDir(), ROUTE_FILE).toPath());
                 File file = fileForOsmAnd(data, name);
-                ok = file != null && osmAndLink.navigateGpx(file, file.getName());
+                if (file != null) result = startInOsmAnd(file);
             } catch (IOException e) {
                 Log.w(TAG, "Could not read the saved route", e);
+            } catch (InterruptedException e) {
+                return;         // the service ends
             }
-            boolean started = ok;
-            mainHandler.post(() -> {
-                if (started) {
-                    playbackStop();
-                    stopRoute();
-                }
-                publishPlannedStatus(stamped(started ? getString(R.string.planned_osmand_started, name)
-                        : getString(R.string.planned_osmand_failed)), !started);
-            });
+            OsmAndStarter.Result outcome = result;
+            mainHandler.post(() -> finishOsmAndStart(outcome, name));
         });
+    }
+
+    /** Blocks until OsmAnd navigates or it is given up: netWorker only. */
+    private OsmAndStarter.Result startInOsmAnd(File file) throws InterruptedException {
+        return OsmAndStarter.start(new OsmAndStarter.OsmAnd() {
+            @Override
+            public boolean isMapVisible() {
+                return osmAndLink.isMapVisible();
+            }
+
+            @Override
+            public boolean navigate() {
+                return osmAndLink.navigateGpx(file, file.getName());
+            }
+        }, new OsmAndStarter.Clock() {
+            @Override
+            public long nowMs() {
+                return SystemClock.elapsedRealtime();
+            }
+
+            @Override
+            public void sleep(long ms) throws InterruptedException {
+                Thread.sleep(ms);
+            }
+        });
+    }
+
+    private void finishOsmAndStart(OsmAndStarter.Result result, String name) {
+        osmAndStarting = false;
+        if (result == OsmAndStarter.Result.STARTED) {
+            playbackStop();
+            stopRoute();
+            publishPlannedStatus(stamped(getString(R.string.planned_osmand_started, name)), false);
+            return;
+        }
+        String message = getString(result == OsmAndStarter.Result.NOT_VISIBLE
+                ? R.string.planned_osmand_not_visible : R.string.planned_osmand_failed);
+        publishPlannedStatus(stamped(message), true);
+        // OsmAnd is in front now, the status line is not: say it where the rider is looking.
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
     }
 
     private void finishPlannedCheck(String status, boolean error) {
