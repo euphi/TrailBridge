@@ -40,10 +40,6 @@ Noch nicht entworfen.
   Position mitlesen. Mit Bonding wäre die Verbindung verschlüsselt, und der
   BikeComputer könnte sein Handy trotz der wechselnden BLE-Adresse wiedererkennen.
   Braucht Protokoll und Firmware.
-- **Früher vor dem Verfahren warnen:** "Abseits der Route" kommt erst ab 50 m Abstand
-  (`RouteNavigator.OFF_ROUTE_M`). Schon ab etwa 25 m warnen, wenn auch die Fahrtrichtung deutlich
-  von der Route abweicht. Auf der Fahrt vom 2027-01-01 wäre das an einer Stelle 6 bis 8 s früher
-  gewesen. Nur App.
 - **Verlauf der Route auf dem BikeComputer zeigen:** die nächsten 100 bis 200 m als kleine Linie neben
   dem Abbiegepfeil. Hilft, wo die Route ohne Hinweis von dem abweicht, was wie "geradeaus" aussieht:
   sanfte Kurve mit abzweigendem Weg, neuer Weg, der in der Karte fehlt. Eine Ansage kann das nicht

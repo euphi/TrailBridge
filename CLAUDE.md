@@ -69,6 +69,11 @@ für TrailBridge liegt hier, nicht im BikeComputer-Repo (dessen
   nur der BC_SIM-Build speist ein. Bisher nur mit Testfahrt und
   Simulator-Build getestet; GPX-Navigation und Profil seit 2027-01-01 auch auf einer echten Fahrt.
 
+- **Abseits der Route** (`RouteNavigator`, `RouteDrift`): ab 50 m immer, ab 25 m, wenn der Abstand je
+  gefahrenem Meter wächst (nicht nach Fahrtrichtung: sanfte Kurven liegen lange unter 20 Grad). Neben
+  der Route (Parallelweg) bleiben die Hinweise. Werte an sechs echten Fahrten abgeglichen; wer sie
+  ändert, spielt wieder Aufzeichnungen durch `onFix()`.
+
 - **Streckenübersicht (in v0.5.0, Stand 2026-10-15):** vierter
   BLE-Service, nur lesbar (`RouteOverview`, `OverviewFrameEncoder`, PROTOCOL.md
   "Streckenübersicht-Service"): Ziel, Wegpunkte (`wpt` der GPX, `GpxRoute.waypoints`)

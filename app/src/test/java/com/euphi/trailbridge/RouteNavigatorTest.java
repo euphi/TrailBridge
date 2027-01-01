@@ -61,6 +61,64 @@ public class RouteNavigatorTest {
         assertEquals(Maneuver.TURN_RIGHT, r.nav.maneuver);
     }
 
+    /** Straight north for 1000 m. */
+    private static GpxRoute straight() {
+        return Routes.navRoute(new double[][]{{0, 0}, {0, 1000}}, null);
+    }
+
+    /** Rides north from northM, 7 m a fix, drifting east by driftM each; the distance at the first "off route", -1 if none. */
+    private static double firstOff(RouteNavigator n, double east, double northM, double driftM, int fixes, double accuracyM) {
+        for (int i = 0; i < fixes; i++) {
+            double x = east + i * driftM;
+            if (n.onFix(Routes.lat(northM + i * 7), Routes.lon(x), 7, accuracyM, 253).offRoute) return x;
+        }
+        return -1;
+    }
+
+    @Test
+    public void leavingTheRouteGentlyIsNoticedEarly() {
+        // about 16 degrees: a path that looks like straight on where the road bends away
+        double at = firstOff(new RouteNavigator(straight()), 0, 100, 2, 60, 4);
+        assertTrue("" + at, at > RouteDrift.EARLY_M && at <= 32);
+        at = firstOff(new RouteNavigator(straight()), 0, 100, 2, 60, -1);       // accuracy unknown
+        assertTrue("" + at, at > RouteDrift.EARLY_M && at <= 32);
+    }
+
+    @Test
+    public void besideTheRouteTheHintsStay() {
+        assertEquals(-1, firstOff(new RouteNavigator(straight()), 40, 100, 0, 100, 4), 0);
+        // over to a path 40 m beside it: off the route on the way there, then the hints come back
+        RouteNavigator n = new RouteNavigator(straight());
+        assertTrue(firstOff(n, 0, 100, 4, 11, 4) > 0);
+        boolean off = true;
+        for (int i = 0; i < 8; i++) off = n.onFix(Routes.lat(180 + i * 7), Routes.lon(40), 7, 4, 253).offRoute;
+        assertFalse(off);
+    }
+
+    @Test
+    public void poorFixesAndStrayOnesDoNotCountAsLeaving() {
+        double at = firstOff(new RouteNavigator(straight()), 0, 100, 2, 60, 20);
+        assertTrue("" + at, at > 40 && at <= 46);                               // twice the accuracy
+        RouteNavigator n = new RouteNavigator(straight());
+        for (int i = 0; i < 30; i++) {
+            assertFalse(n.onFix(Routes.lat(100 + i * 7), Routes.lon(i == 20 ? 45 : 2), 7, 4, 253).offRoute);
+        }
+        n = new RouteNavigator(straight());
+        for (int i = 0; i < 60; i++) {                                          // standing, jitter
+            assertFalse(n.onFix(Routes.lat(310 + i % 3), Routes.lon(28 + i % 4), 0, 4, 253).offRoute);
+        }
+    }
+
+    @Test
+    public void comingBackShowsTheNextTurnAgain() {
+        RouteNavigator n = new RouteNavigator(straight());
+        assertTrue(firstOff(n, 0, 100, 5, 20, 4) > 0);
+        RouteNavigator.Result r = null;
+        for (int x = 90; x >= 10; x -= 7) r = fixAt(n, x, 240);
+        assertFalse(r.offRoute);
+        assertEquals(Maneuver.ARRIVE, r.nav.maneuver);
+    }
+
     /** North 1200 m, east 1200 m; flat for 1000 m, then a 6 % climb for 600 m, then flat. */
     private static GpxRoute climbRoute() {
         return Routes.navRoute(new double[][]{{0, 0}, {0, 1200}, {1200, 1200}}, d -> {

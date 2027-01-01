@@ -719,7 +719,7 @@ public class TrailBridgeService extends Service
         if (nav == null) return;
         double speed = state.hasSpeed ? state.speedCms / 100.0 : -1;
         RouteNavigator.Result r = nav.onFix(state.latitudeE7 / 1e7, state.longitudeE7 / 1e7,
-                speed, gattServer.maxPayload());
+                speed, state.hasAccuracy ? state.accuracyMx10 / 10.0 : -1, gattServer.maxPayload());
         if (r.overviewChanged) {
             // Erst die Uebersicht bereitstellen, dann der Nav-Frame mit ihrer Revision:
             // der BikeComputer liest, sobald er die neue Revision sieht.

@@ -655,7 +655,8 @@ their time anchor.
 When TrailBridge plays a GPX route itself, it sends perfectly normal `NAV_UPDATE` frames
 in the navigation service (format above, unchanged), computed from the GPS position.
 Differences from OsmAnd: no lanes (0x0A-0x0D), street names only if the GPX contains
-them. Off the route (> 50 m) `MANEUVER = UNKNOWN (255)` is sent, `MANEUVER_DISTANCE_M` is
+them. Off the route (> 50 m, or from 25 m on while the
+distance grows, see `RouteDrift`) `MANEUVER = UNKNOWN (255)` is sent, `MANEUVER_DISTANCE_M` is
 then the distance to the route and `STREET_NAME` "Abseits der Route" (off the route).
 Every frame also carries `OVERVIEW_REVISION` (0x0E), off the route as well.
 `REMAINING_TIME_S` comes from the time stamps of the GPX if it has any, see "Distance

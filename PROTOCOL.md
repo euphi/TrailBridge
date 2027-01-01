@@ -680,7 +680,7 @@ Wenn TrailBridge eine GPX-Route selbst abspielt, sendet es ganz normale
 `NAV_UPDATE`-Frames im Nav-Service (Format oben, unverändert), berechnet
 aus der GPS-Position. Besonderheiten gegenüber OsmAnd: keine Fahrspuren
 (0x0A-0x0D), Straßennamen nur, wenn die GPX sie enthält. Abseits der Route
-(> 50 m) steht `MANEUVER = UNKNOWN (255)`, `MANEUVER_DISTANCE_M` ist dann die
+(> 50 m, oder schon ab 25 m, wenn der Abstand wächst, siehe `RouteDrift`) steht `MANEUVER = UNKNOWN (255)`, `MANEUVER_DISTANCE_M` ist dann die
 Entfernung zur Route und `STREET_NAME` "Abseits der Route". Jeder Frame trägt
 außerdem `OVERVIEW_REVISION` (0x0E), auch abseits der Route. `REMAINING_TIME_S` kommt
 aus den Zeitstempeln der GPX, wenn sie welche hat, siehe "Entfernung und Zeit".

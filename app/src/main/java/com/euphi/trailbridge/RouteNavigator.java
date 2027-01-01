@@ -14,7 +14,7 @@ import java.util.List;
  */
 public final class RouteNavigator {
 
-    /** Further from the route than this counts as "off route". */
+    /** Further from the route than this counts as "off route" in any case; earlier see {@link RouteDrift}. */
     static final double OFF_ROUTE_M = 50;
     /** How far ahead of the last match the next fix is searched (normally). */
     private static final double SEARCH_AHEAD_M = 400;
@@ -56,6 +56,7 @@ public final class RouteNavigator {
     private final ElevationProfile elevation;   // null without elevation data
     private final RouteTimes times;             // null if the file has no time stamps
 
+    private final RouteDrift drift = new RouteDrift();
     private double progressM = 0;
     private boolean matched = false;
     private double speedMs = DEFAULT_SPEED_MS;
@@ -106,24 +107,32 @@ public final class RouteNavigator {
     public void seekTo(double progressM) {
         this.progressM = Math.max(0, Math.min(progressM, route.totalM));
         matched = true;
+        drift.reset();
         sentProfile = null;
         sentClimb = -1;
         passedClimb = -1;
         overviewDirty |= overview.update(this.progressM);
     }
 
+    /** As below, for a fix of unknown accuracy. */
+    public Result onFix(double lat, double lon, double speedMs, int maxPayload) {
+        return onFix(lat, lon, speedMs, -1, maxPayload);
+    }
+
     /**
      * @param speedMs        speed over ground, negative if unknown
+     * @param accuracyM      accuracy of the fix, negative if unknown
      * @param maxPayload     largest indicate payload the connected BikeComputer
      *                       takes (ATT_MTU - 3), bounds the profile length
      */
-    public Result onFix(double lat, double lon, double speedMs, int maxPayload) {
+    public Result onFix(double lat, double lon, double speedMs, double accuracyM, int maxPayload) {
         if (speedMs >= 0.5) {
             this.speedMs = 0.8 * this.speedMs + 0.2 * speedMs;
         }
 
         double[] match = match(lat, lon);   // {progress, distance to route}
-        boolean offRoute = match[1] > OFF_ROUTE_M;
+        boolean leaving = drift.leaving(lat, lon, match[1], accuracyM);
+        boolean offRoute = match[1] > OFF_ROUTE_M || (matched && leaving);
         if (!offRoute) {
             progressM = match[0];
             matched = true;
