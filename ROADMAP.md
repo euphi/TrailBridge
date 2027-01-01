@@ -22,6 +22,7 @@ die Firmware muss den neuen Teil auswerten. Beides nur gemeinsam ändern.
 | Englische Oberfläche (Standard) und Deutsch, je nach Sprache des Handys; auch die Texte an den BikeComputer | in v0.5.0 |
 | Geplante Routen: Auto-Download vom BikeLog-Dienst, Import in OsmAnd, "In OsmAnd starten" | in v0.5.1-rc1; Abruf und OsmAnd-Import am Gerät ausprobiert. Der Start hielt bei dunklem Display nicht (Fahrt 2027-01-01), seit rc5 kommt OsmAnd dafür nach vorn -- am Gerät noch nicht geprüft |
 | Selbst beenden bei Leerlauf (kein BikeComputer verbunden; Navi-Modus nur ohne echte Bewegung; Standard 30 Min., einstellbar): spart GPS und Akku | in v0.5.1-rc3; nur mit Unit-Tests geprüft, am Gerät noch nicht |
+| Verlauf der Route voraus (200 m) als Linie auf dem BikeComputer, auch mit OsmAnd auf einer geladenen Route; "Abseits der Route" schon ab 25 m | in v0.5.2-rc1; mit aufgezeichneten Fahrten nachgespielt, noch keine echte Fahrt |
 | F-Droid | v0.5.0 als PR bei fdroiddata eingereicht, siehe [FDROID.md](FDROID.md) |
 
 ## Bekannte Fehler
