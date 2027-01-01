@@ -39,10 +39,6 @@ Not designed yet.
   encryption; any BLE device in range can connect and read along the position. With bonding
   the connection would be encrypted, and the BikeComputer could recognize its phone despite
   the changing BLE address. Needs protocol and firmware.
-- **Show the course of the route on the BikeComputer:** the next 100 to 200 m as a small line next to
-  the turn arrow. Helps where the route, without a hint, leaves what looks like "straight on": a gentle
-  bend with a path branching off, a new track missing from the map. An announcement cannot do that, the
-  GPX file only knows its own line. Needs protocol and firmware.
 - **Climb overview, the rest:** the route overview gives each climb its number, elevation
   gain, length and the position of the foot. Open is the elevation still to be climbed; the
   firmware shows what is in the protocol. Needs protocol and firmware.

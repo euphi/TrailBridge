@@ -40,10 +40,6 @@ Noch nicht entworfen.
   Position mitlesen. Mit Bonding wäre die Verbindung verschlüsselt, und der
   BikeComputer könnte sein Handy trotz der wechselnden BLE-Adresse wiedererkennen.
   Braucht Protokoll und Firmware.
-- **Verlauf der Route auf dem BikeComputer zeigen:** die nächsten 100 bis 200 m als kleine Linie neben
-  dem Abbiegepfeil. Hilft, wo die Route ohne Hinweis von dem abweicht, was wie "geradeaus" aussieht:
-  sanfte Kurve mit abzweigendem Weg, neuer Weg, der in der Karte fehlt. Eine Ansage kann das nicht
-  leisten, die GPX-Datei kennt nur die eigene Linie. Braucht Protokoll und Firmware.
 - **Anstiegsübersicht, der Rest:** Die Streckenübersicht nennt je Anstieg Nummer,
   Höhenmeter, Länge und die Stelle des Fußes. Offen sind die noch zu fahrenden
   Höhenmeter; die Firmware zeigt, was im Protokoll steht. Braucht Protokoll und Firmware.

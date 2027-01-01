@@ -1,5 +1,6 @@
 package com.euphi.trailbridge;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -35,6 +36,9 @@ public final class NavState {
     /** Revision of the route overview these distances belong to, 0 = there is none (PROTOCOL.md "Streckenübersicht-Service"). */
     public final int overviewRevision;
 
+    /** The line of the route just ahead as it goes out, empty = none (CourseAhead, PROTOCOL.md tag COURSE). */
+    private final byte[] course;
+
     public static final NavState NONE = new NavState(
             false, Maneuver.NONE, 0, 0, "", Collections.emptyList(), 0,
             Maneuver.NONE, 0, "", Collections.emptyList(), 0, 0, 0);
@@ -46,14 +50,14 @@ public final class NavState {
                      int remainingDistanceM, int remainingTimeS) {
         this(navigating, maneuver, maneuverDistanceM, roundaboutExit, streetName, lanes, laneDistanceM,
                 nextManeuver, nextManeuverDistanceM, nextStreetName, nextLanes, nextLaneDistanceM,
-                remainingDistanceM, remainingTimeS, 0);
+                remainingDistanceM, remainingTimeS, 0, CourseAhead.NONE);
     }
 
     private NavState(boolean navigating, int maneuver, int maneuverDistanceM, int roundaboutExit,
                      String streetName, List<Lane> lanes, int laneDistanceM,
                      int nextManeuver, int nextManeuverDistanceM,
                      String nextStreetName, List<Lane> nextLanes, int nextLaneDistanceM,
-                     int remainingDistanceM, int remainingTimeS, int overviewRevision) {
+                     int remainingDistanceM, int remainingTimeS, int overviewRevision, byte[] course) {
         this.navigating = navigating;
         this.maneuver = maneuver;
         this.maneuverDistanceM = maneuverDistanceM;
@@ -69,13 +73,26 @@ public final class NavState {
         this.remainingDistanceM = remainingDistanceM;
         this.remainingTimeS = remainingTimeS;
         this.overviewRevision = overviewRevision;
+        this.course = course;
     }
 
     /** The same snapshot, marked as belonging to this revision of the route overview. */
     public NavState withOverviewRevision(int revision) {
         return new NavState(navigating, maneuver, maneuverDistanceM, roundaboutExit, streetName, lanes,
                 laneDistanceM, nextManeuver, nextManeuverDistanceM, nextStreetName, nextLanes,
-                nextLaneDistanceM, remainingDistanceM, remainingTimeS, revision);
+                nextLaneDistanceM, remainingDistanceM, remainingTimeS, revision, course);
+    }
+
+    /** The same snapshot with the line of the route ahead. */
+    public NavState withCourse(byte[] line) {
+        return new NavState(navigating, maneuver, maneuverDistanceM, roundaboutExit, streetName, lanes,
+                laneDistanceM, nextManeuver, nextManeuverDistanceM, nextStreetName, nextLanes,
+                nextLaneDistanceM, remainingDistanceM, remainingTimeS, overviewRevision, line.clone());
+    }
+
+    /** Two bytes per point, empty if there is no line. */
+    public byte[] course() {
+        return course.clone();
     }
 
     /**
@@ -132,13 +149,13 @@ public final class NavState {
                 && nextStreetName.equals(n.nextStreetName) && nextLanes.equals(n.nextLanes)
                 && nextLaneDistanceM == n.nextLaneDistanceM
                 && remainingDistanceM == n.remainingDistanceM && remainingTimeS == n.remainingTimeS
-                && overviewRevision == n.overviewRevision;
+                && overviewRevision == n.overviewRevision && Arrays.equals(course, n.course);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(navigating, maneuver, maneuverDistanceM, roundaboutExit, streetName,
                 lanes, laneDistanceM, nextManeuver, nextManeuverDistanceM, nextStreetName, nextLanes,
-                nextLaneDistanceM, remainingDistanceM, remainingTimeS, overviewRevision);
+                nextLaneDistanceM, remainingDistanceM, remainingTimeS, overviewRevision, Arrays.hashCode(course));
     }
 }

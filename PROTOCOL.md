@@ -64,11 +64,42 @@ TLV-Eintrag: `Tag (1 Byte) | Länge N (1 Byte) | Wert (N Byte)`
 | 0x0C | LANE_DISTANCE_M | 4 | uint32 LE, Meter bis zu dem Punkt, an dem die LANES-Angabe gilt | nur wenn Tag 0x0A vorhanden |
 | 0x0D | NEXT_LANE_DISTANCE_M | 4 | uint32 LE, Meter | nur wenn Tag 0x0B vorhanden |
 | 0x0E | OVERVIEW_REVISION | 1 | uint8, 1..255 | nur bei Navigation aus einer GPX-Route: Revision der Streckenübersicht, zu der dieser Frame gehört, siehe "Streckenübersicht-Service" |
+| 0x0F | COURSE | 2 x n, n = 2..30 | Linienzug, siehe "Verlauf der Route voraus" | nur wenn TrailBridge die Route kennt und sie im Bereich liegt |
 
 **Unbekannte Tags muss die Firmware überspringen** (Länge respektieren, Wert
 ignorieren) -- so bleibt Raum für spätere Erweiterungen, ohne dass ältere
 Firmware daran zerbricht. Das ist der ganze Sinn von TLV statt eines starren
 Byte-Layouts wie bei Komoot.
+
+### Verlauf der Route voraus (COURSE, 0x0F)
+
+Die Linie der nächsten 200 m der Route, zum Zeichnen auf dem BikeComputer. Sie zeigt, was keine
+Anweisung sagt: eine sanfte Kurve mit abzweigendem Weg, einen neuen Weg, der in der Karte fehlt.
+Je Punkt zwei Byte, in Metern, vom Fahrer aus gesehen, oben = voraus:
+
+| Byte | Format | Bedeutung |
+|---|---|---|
+| 0 | int8 | nach rechts (-127..127, negativ = links) |
+| 1 | uint8 | voraus **plus 50** (0..255 = 50 m zurück .. 205 m voraus) |
+
+- **Auf der Route** beginnt die Linie beim Fahrer: Der erste Punkt ist (0, 0), Bytes `00 32`. Oben ist
+  die Richtung der Route an dieser Stelle. Die Linie endet 200 m weiter, am Ziel oder am Rand des
+  Bereichs.
+- **Wo das Manöver liegt**, ergibt `MANEUVER_DISTANCE_M`: so weit vom ersten Punkt aus der Linie folgen
+  (und `NEXT_MANEUVER_DISTANCE_M` weiter für das übernächste). Ist das länger als die Linie, liegt das
+  Manöver hinter ihrem Ende.
+- **Abseits der Route** (`MANEUVER = UNKNOWN`) beginnt die Linie an der Stelle der Route, die dem Fahrer am
+  nächsten ist (oder wo sie in den Bereich kommt), nicht bei (0, 0), und oben ist die Fahrtrichtung.
+  Der Fahrer ist immer bei (0, 0).
+- Kein Tag: keine Linie (abseits und außer Reichweite, am Ziel, oder die Route ist nicht bekannt). Die
+  Linie gehört zu ihrem Frame; ein Frame ohne den Tag nimmt sie zurück.
+- Kommt die Navigation aus OsmAnd, gibt es den Tag nur, solange OsmAnd der in TrailBridge geladenen Route
+  folgt und beide sich über die Reststrecke einig sind (`OsmAndCourse`): Seine eigene Linie gibt OsmAnd
+  nicht heraus.
+- Der Tag ist der letzte und entfällt, wenn der Frame sonst größer als `ATT_MTU - 3` würde.
+
+Beispiel: `0F 08 00 32 FE 8D F7 A4 D1 F0` = (0, 0), (-2, 91), (-9, 114), (-47, 190): 90 m geradeaus, dann
+eine Kurve nach links.
 
 ## Manöver-Codes
 

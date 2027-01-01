@@ -65,10 +65,40 @@ TLV entry: `tag (1 byte) | length N (1 byte) | value (N bytes)`
 | 0x0C | LANE_DISTANCE_M | 4 | uint32 LE, metres to the point where the LANES information applies | only if tag 0x0A is present |
 | 0x0D | NEXT_LANE_DISTANCE_M | 4 | uint32 LE, metres | only if tag 0x0B is present |
 | 0x0E | OVERVIEW_REVISION | 1 | uint8, 1..255 | only for navigation from a GPX route: revision of the route overview this frame belongs to, see "Route overview service" |
+| 0x0F | COURSE | 2 x n, n = 2..30 | polyline, see "Course of the route ahead" | only if TrailBridge knows the route and it is in range |
 
 **The firmware must skip unknown tags** (respect the length, ignore the value) -- this
 leaves room for later extensions without older firmware breaking on them. That is the
 whole point of TLV instead of a rigid byte layout as with Komoot.
+
+### Course of the route ahead (COURSE, 0x0F)
+
+The line of the next 200 m of the route, for the BikeComputer to draw. It shows what no
+instruction says: a gentle bend with a path branching off, a new track that is missing on
+the map. Per point two bytes, in metres, seen from the rider, up = ahead:
+
+| Byte | Format | Meaning |
+|---|---|---|
+| 0 | int8 | to the right (-127..127, negative = left) |
+| 1 | uint8 | ahead **plus 50** (0..255 = 50 m behind .. 205 m ahead) |
+
+- **On the route** the line begins at the rider: the first point is (0, 0), bytes `00 32`. Up is the
+  direction of the route there. The line ends 200 m further on, at the destination, or at the edge
+  of the range.
+- **Where the manoeuvre is** follows from `MANEUVER_DISTANCE_M`: go that far along the line from its
+  first point (and `NEXT_MANEUVER_DISTANCE_M` further for the one after). If it is longer than the
+  line, the manoeuvre is beyond its end.
+- **Off the route** (`MANEUVER = UNKNOWN`) the line begins at the point of the route nearest to the rider
+  (or where the route comes into range), not at (0, 0), and up is the direction of travel. The rider
+  is always at (0, 0).
+- No tag: no line (off the route out of range, at the destination, or the route is not known). The line
+  belongs to its frame; a frame without the tag takes it back.
+- With OsmAnd as the source the tag comes only while OsmAnd follows the route loaded in TrailBridge and
+  the two agree on the distance left (`OsmAndCourse`): OsmAnd does not hand out its own line.
+- The tag is the last one and is left out if the frame would exceed `ATT_MTU - 3`.
+
+Example: `0F 08 00 32 FE 8D F7 A4 D1 F0` = (0, 0), (-2, 91), (-9, 114), (-47, 190): straight on for
+90 m, then a bend to the left.
 
 ## Maneuver codes
 

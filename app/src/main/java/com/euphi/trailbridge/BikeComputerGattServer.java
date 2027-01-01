@@ -355,7 +355,7 @@ public class BikeComputerGattServer {
     /** Called from OsmAndLink whenever a new NavState is ready. */
     public void update(NavState state) {
         if (!running) return;
-        send(navChannel, NavFrameEncoder.encode(state));
+        send(navChannel, NavFrameEncoder.encode(state, maxPayload()));
     }
 
     /** Called from GpsLink whenever a new GPS fix (or loss of fix) is ready. */

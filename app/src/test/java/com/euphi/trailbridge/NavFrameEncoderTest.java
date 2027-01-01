@@ -26,7 +26,7 @@ public class NavFrameEncoderTest {
 
     @Test
     public void encodesDocumentedLayout() {
-        assertArrayEquals(DOCUMENTED, NavFrameEncoder.encode(state()));
+        assertArrayEquals(DOCUMENTED, NavFrameEncoder.encode(state(), 253));
     }
 
     @Test
@@ -35,7 +35,7 @@ public class NavFrameEncoderTest {
         withRevision[DOCUMENTED.length] = 0x0E;
         withRevision[DOCUMENTED.length + 1] = 1;
         withRevision[DOCUMENTED.length + 2] = 3;
-        assertArrayEquals(withRevision, NavFrameEncoder.encode(state().withOverviewRevision(3)));
-        assertArrayEquals(DOCUMENTED, NavFrameEncoder.encode(state().withOverviewRevision(0)));
+        assertArrayEquals(withRevision, NavFrameEncoder.encode(state().withOverviewRevision(3), 253));
+        assertArrayEquals(DOCUMENTED, NavFrameEncoder.encode(state().withOverviewRevision(0), 253));
     }
 }

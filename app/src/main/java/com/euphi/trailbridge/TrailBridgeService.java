@@ -138,6 +138,7 @@ public class TrailBridgeService extends Service
     @Nullable private RouteNavigator navigator;   // nur solange die Route aktiv ist
     // Letzter OsmAnd-Stand, damit er nach "Route beenden" sofort wieder greift.
     @Nullable private NavState lastOsmAndNav;
+    @Nullable private OsmAndCourse osmAndCourse;     // of the loaded route
     // Zaehlt mit jeder neuen Streckenuebersicht weiter (1..255, nie 0), auch ueber Routen
     // hinweg: der BikeComputer erkennt daran, dass er neu lesen muss. 0 = keine Uebersicht.
     private int overviewRevision = 0;
@@ -504,6 +505,7 @@ public class TrailBridgeService extends Service
 
     private void setRoute(GpxRoute r, RoutePlayer p) {
         route = r;
+        osmAndCourse = new OsmAndCourse(r);
         player = p;
         p.setEmulation(emulateHr, emulateCad, emulatePower);
         publishPlayback(null);
@@ -719,7 +721,7 @@ public class TrailBridgeService extends Service
         if (nav == null) return;
         double speed = state.hasSpeed ? state.speedCms / 100.0 : -1;
         RouteNavigator.Result r = nav.onFix(state.latitudeE7 / 1e7, state.longitudeE7 / 1e7,
-                speed, state.hasAccuracy ? state.accuracyMx10 / 10.0 : -1, gattServer.maxPayload());
+                speed, accuracyM(state), gattServer.maxPayload());
         if (r.overviewChanged) {
             // Erst die Uebersicht bereitstellen, dann der Nav-Frame mit ihrer Revision:
             // der BikeComputer liest, sobald er die neue Revision sieht.
@@ -1026,6 +1028,7 @@ public class TrailBridgeService extends Service
             // Eine aktive GPX-Route hat Vorrang vor OsmAnd.
             return;
         }
+        if (osmAndCourse != null) state = osmAndCourse.addTo(state);
         lastNavState = state;
         if (uiListener != null) uiListener.onNavState(state);
         gattServer.update(state);
@@ -1048,7 +1051,16 @@ public class TrailBridgeService extends Service
         lastPositionState = state;
         if (uiListener != null) uiListener.onPositionUpdate(state);
         gattServer.updatePosition(state);
-        if (state.hasFix) followRoute(state);
+        if (!state.hasFix) return;
+        followRoute(state);
+        if (navigator == null && osmAndCourse != null && lastOsmAndNav != null && lastOsmAndNav.navigating) {
+            osmAndCourse.onFix(state.latitudeE7 / 1e7, state.longitudeE7 / 1e7,
+                    state.hasSpeed ? state.speedCms / 100.0 : -1, accuracyM(state));
+        }
+    }
+
+    private static double accuracyM(PositionState state) {
+        return state.hasAccuracy ? state.accuracyMx10 / 10.0 : -1;
     }
 
     // ---- BikeComputerGattServer.Listener ----

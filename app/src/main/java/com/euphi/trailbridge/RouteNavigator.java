@@ -146,10 +146,13 @@ public final class RouteNavigator {
             boolean clear = sentProfile != null;
             sentProfile = null;
             sentClimb = -1;
-            return new Result(offRouteState((int) Math.round(match[1])), null, clear, true, overviewChanged);
+            // Seen from the rider, on the way they are going: where the route is, not only how far
+            NavState off = offRouteState((int) Math.round(match[1]))
+                    .withCourse(CourseAhead.encode(route, match[0], lat, lon, heading(match[0], true)));
+            return new Result(off, null, clear, true, overviewChanged);
         }
 
-        NavState nav = navState();
+        NavState nav = navState().withCourse(courseAhead());
         ProfileFrame send = null;
         if (elevation != null) {
             // Rolling frames carry the flag and the climb tags too: they take their share of the payload
@@ -274,6 +277,25 @@ public final class RouteNavigator {
             }
         }
         return new double[]{bestAlong, bestDist};
+    }
+
+    // ---- course ahead ----
+
+    /** On the route the line begins at the rider (not a few metres beside, where GPS puts them). */
+    private byte[] courseAhead() {
+        double[] at = route.at(progressM);
+        return CourseAhead.encode(route, progressM, at[0], at[1], heading(progressM, false));
+    }
+
+    /**
+     * Which way is up. On the route its own direction: steady, unlike that of a few GPS fixes -- unless
+     * the rider goes the other way. Off the route the direction of travel.
+     */
+    private double heading(double alongM, boolean offRoute) {
+        double along = CourseAhead.directionDeg(route, alongM);
+        double travel = drift.travelDeg();
+        if (Double.isNaN(travel)) return along;
+        return offRoute || Math.abs(Geo.angleDiffDeg(along, travel)) > 120 ? travel : along;
     }
 
     // ---- NavState ----

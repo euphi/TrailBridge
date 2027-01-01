@@ -31,6 +31,7 @@ public final class NavFrameEncoder {
     public static final int TAG_LANE_DISTANCE_M = 0x0C;
     public static final int TAG_NEXT_LANE_DISTANCE_M = 0x0D;
     public static final int TAG_OVERVIEW_REVISION = 0x0E;
+    public static final int TAG_COURSE = 0x0F;
 
     /** Comfortably under the 253 usable bytes of a 256-byte ATT_MTU, and
      *  still short if MTU negotiation hasn't finished when we first send. */
@@ -43,7 +44,8 @@ public final class NavFrameEncoder {
         return new byte[]{PROTOCOL_VERSION, MSG_HELLO};
     }
 
-    public static byte[] encode(NavState s) {
+    /** @param maxPayload largest frame the connection takes; the course is left out if it does not fit */
+    public static byte[] encode(NavState s, int maxPayload) {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         out.write(PROTOCOL_VERSION);
 
@@ -78,6 +80,12 @@ public final class NavFrameEncoder {
         writeU32(out, TAG_REMAINING_TIME_S, s.remainingTimeS);
         if (s.overviewRevision != 0) {
             writeU8(out, TAG_OVERVIEW_REVISION, s.overviewRevision);
+        }
+        byte[] course = s.course();
+        if (course.length > 0 && out.size() + 2 + course.length <= maxPayload) {
+            out.write(TAG_COURSE);
+            out.write(course.length);
+            out.write(course, 0, course.length);
         }
 
         return out.toByteArray();

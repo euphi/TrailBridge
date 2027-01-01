@@ -74,6 +74,11 @@ für TrailBridge liegt hier, nicht im BikeComputer-Repo (dessen
   der Route (Parallelweg) bleiben die Hinweise. Werte an sechs echten Fahrten abgeglichen; wer sie
   ändert, spielt wieder Aufzeichnungen durch `onFix()`.
 
+- **Verlauf der Route voraus** (Tag `COURSE` 0x0F im Nav-Frame): `CourseAhead` (reine Geometrie, 200 m,
+  vom Fahrer aus gesehen), in `RouteNavigator` und für OsmAnd in `OsmAndCourse` (nur wenn die
+  Reststrecken zusammenpassen; am 2027-01-01 lagen sie 74 m auseinander, höchstens 134). Gezeichnet
+  wird auf dem BikeComputer, samt Abbiegepfeilen an ihrer Stelle auf der Linie.
+
 - **Streckenübersicht (in v0.5.0, Stand 2026-10-15):** vierter
   BLE-Service, nur lesbar (`RouteOverview`, `OverviewFrameEncoder`, PROTOCOL.md
   "Streckenübersicht-Service"): Ziel, Wegpunkte (`wpt` der GPX, `GpxRoute.waypoints`)

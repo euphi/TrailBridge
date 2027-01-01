@@ -145,6 +145,15 @@ public final class GpxRoute {
         return out;
     }
 
+    /** {lat, lon} at a distance along the route. */
+    double[] at(double alongM) {
+        int i = 0;
+        while (i < pointCount() - 2 && cum[i + 1] < alongM) i++;
+        double len = cum[i + 1] - cum[i];
+        double t = len <= 0 ? 0 : Math.max(0, Math.min(1, (alongM - cum[i]) / len));
+        return new double[]{lat[i] + t * (lat[i + 1] - lat[i]), lon[i] + t * (lon[i + 1] - lon[i])};
+    }
+
     public int pointCount() {
         return lat.length;
     }

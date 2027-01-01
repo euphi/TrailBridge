@@ -34,6 +34,20 @@ final class RouteDrift {
         leftAtM = Double.NEGATIVE_INFINITY;
     }
 
+    /** Which way the rider has been going over the last 15 m or more, compass degrees; NaN if not known (yet). */
+    double travelDeg() {
+        double[] now = trail.peekLast();
+        if (now == null) return Double.NaN;
+        java.util.Iterator<double[]> it = trail.descendingIterator();
+        while (it.hasNext()) {
+            double[] p = it.next();
+            double e = Geo.eastM(p[0], p[1], now[0], now[1]);
+            double n = Geo.northM(p[0], now[0]);
+            if (e * e + n * n >= 15 * 15) return Geo.bearingDeg(e, n);
+        }
+        return Double.NaN;
+    }
+
     /**
      * @param offM      distance of this fix to the route
      * @param accuracyM accuracy of the fix as Android gives it, negative if unknown; a poor one raises the limit
