@@ -1,3 +1,0 @@
-• Verlauf der Route: die nächsten 200 m als Linie auf dem BikeComputer, mit den Abbiegepfeilen darauf (braucht passende Firmware)
-• Mit OsmAnd, solange es der in TrailBridge geladenen Route folgt
-• „Abseits der Route“ kommt früher: ab 25 m, wenn der Abstand wächst

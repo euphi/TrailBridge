@@ -3,11 +3,22 @@
 *[English version below.](#trailbridge-051----release-notes-english)*
 
 Gegenüber 0.5.0. Vorabversionen: `v0.5.1-rc1`, `v0.5.1-rc2`, `v0.5.1-rc3`, `v0.5.1-rc4`,
-`v0.5.1-rc5`. Abruf und OsmAnd-Import sind am Gerät ausprobiert, die GPX-Funktionen der 0.5.0 sind
+`v0.5.1-rc5`, `v0.5.1-rc6`. Abruf und OsmAnd-Import sind am Gerät ausprobiert, die GPX-Funktionen der 0.5.0 sind
 eine erste echte Fahrt gefahren (01.01.2027).
 
 ## Neu
 
+- **Verlauf der Route auf dem BikeComputer** (rc6). TrailBridge schickt die nächsten 200 m der Route als Linie
+  mit, der BikeComputer zeichnet sie, mit den Abbiegepfeilen an ihrer Stelle auf der Linie. So ist zu
+  sehen, was keine Anweisung sagt: eine sanfte Kurve, an der ein Weg "geradeaus" abzweigt, oder ein
+  neuer Weg, der in der Karte noch fehlt. Abseits der Route zeigt die Linie, wo die Route liegt.
+  Braucht die passende Firmware; ältere Firmware zeigt alles wie bisher.
+  - Navigiert OsmAnd, erscheint die Linie nur, solange es der in TrailBridge geladenen Route folgt (beide
+    sind sich über die Reststrecke einig). Ein Ziel, das nur in OsmAnd gewählt ist, hat keine Linie: Seinen
+    Verlauf gibt OsmAnd nicht heraus.
+- **"Abseits der Route" kommt früher** (rc6): ab 25 m statt erst ab 50 m, wenn der Abstand wächst. Auf einer
+  aufgezeichneten Fahrt sind das 5 bis 11 s. Auf einem Weg, der neben der Route verläuft, bleiben die
+  Abbiegehinweise; bei ungenauem GPS liegt die Grenze höher.
 - **Geplante Routen.** TrailBridge holt die Route, die im BikeLog-Dienst des
   BikeComputers für das Handy markiert ist, und lädt sie wie eine von Hand geöffnete GPX
   (nicht gestartet). Abgefragt wird beim Start des Dienstes und danach alle 15 Minuten --
@@ -84,6 +95,8 @@ eine erste echte Fahrt gefahren (01.01.2027).
 - GPX-Navigation, Höhenprofil und Streckenübersicht: erst eine echte Fahrt (26 km, Abweichungen von
   der Route erkannt; Profil und Übersicht kamen in der Firmware an).
 - Selbst beenden bei Leerlauf ist am Gerät noch nicht geprüft.
+- Verlauf der Route und die frühere Meldung "Abseits der Route": mit aufgezeichneten Fahrten nachgespielt, von
+  der App bis zum Parser der Firmware, aber noch nicht gefahren.
 - Die BLE-Adresse von TrailBridge wird in der Firmware nicht fest gepinnt.
 
 ---
@@ -91,11 +104,22 @@ eine erste echte Fahrt gefahren (01.01.2027).
 # TrailBridge 0.5.1 -- Release Notes (English)
 
 Changes since 0.5.0. Pre-releases: `v0.5.1-rc1`, `v0.5.1-rc2`, `v0.5.1-rc3`, `v0.5.1-rc4`,
-`v0.5.1-rc5`. Fetching and the OsmAnd import have been tried on the device, and 0.5.0's GPX features
+`v0.5.1-rc5`, `v0.5.1-rc6`. Fetching and the OsmAnd import have been tried on the device, and 0.5.0's GPX features
 have been on a first real ride (2027-01-01).
 
 ## New
 
+- **The course of the route on the BikeComputer** (rc6). TrailBridge sends the next 200 m of the route as a line,
+  and the BikeComputer draws it, with the turn arrows at their place on the line. It shows what no
+  instruction says: a gentle bend where a path branches off "straight on", or a new track that is
+  still missing on the map. Off the route the line shows where the route is. Needs the matching
+  firmware; older firmware shows everything as before.
+  - While OsmAnd navigates, the line only appears as long as it follows the route loaded in TrailBridge (the
+    two agree on the distance left). A destination chosen in OsmAnd alone has no line: OsmAnd does not
+    hand out its course.
+- **"Off route" comes earlier** (rc6): from 25 m instead of 50 m if the distance is growing. On a recorded ride
+  that is 5 to 11 s. On a path running beside the route the turn hints stay; with a poor GPS fix the
+  limit is higher.
 - **Planned routes.** TrailBridge fetches the route marked for the phone in the
   BikeComputer's BikeLog service and loads it like a GPX opened by hand (not started). It
   asks when the service starts and every 15 minutes after that -- only while no navigation
@@ -169,4 +193,6 @@ have been on a first real ride (2027-01-01).
 - GPX navigation, elevation profile and route overview: only one real ride so far (26 km, leaving the
   route was detected; profile and overview arrived in the firmware).
 - The idle stop has not been checked on the device yet.
+- The course of the route and the earlier "off route": replayed with recorded rides, from the app to the
+  firmware's parser, but not ridden yet.
 - TrailBridge's BLE address is not pinned in the firmware.

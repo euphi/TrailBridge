@@ -1,6 +1,7 @@
-• Planned routes: fetches the route marked in your BikeLog service (at start, then every 15 min, never during a navigation)
-• Also puts it into OsmAnd's track list; "Start in OsmAnd" opens OsmAnd and starts navigating
-• Notification for a new route; network only with an address entered
+• Planned routes from your BikeLog service, in OsmAnd too; "Start in OsmAnd" opens OsmAnd and navigates
+• The next 200 m of the route as a line on the BikeComputer (needs matching firmware)
+• "Off route" comes earlier
 • GPX navigation: "straight on" is shown
 • Energy saving: ends itself after 30 min without a BikeComputer, adjustable
-• Fixes: GPS fix age, OsmAnd binding, idle stop with the app open
+• Network only with an address entered
+• Fixes: GPS fix age, OsmAnd binding, idle stop

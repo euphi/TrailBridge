@@ -1,3 +1,0 @@
-• Course of the route: the next 200 m as a line on the BikeComputer, with the turn arrows on it (needs the matching firmware)
-• With OsmAnd as long as it follows the route loaded in TrailBridge
-• "Off route" comes earlier: from 25 m if the distance is growing

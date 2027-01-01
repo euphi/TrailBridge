@@ -1,6 +1,7 @@
-• Geplante Routen: holt die im BikeLog-Dienst markierte Route (beim Start, dann alle 15 Min., nie während einer Navigation)
-• Legt sie auch in OsmAnds Track-Liste; „In OsmAnd starten“ öffnet OsmAnd und navigiert
-• Meldung bei neuer Route; Netz nur mit eingetragener Adresse
+• Geplante Routen vom BikeLog-Dienst, auch in OsmAnd; „In OsmAnd starten“ öffnet OsmAnd und navigiert
+• Die nächsten 200 m der Route als Linie auf dem BikeComputer (passende Firmware nötig)
+• „Abseits der Route“ kommt früher
 • GPX-Navigation: „geradeaus“ wird angezeigt
 • Energie sparen: beendet sich nach 30 Min. ohne BikeComputer selbst, einstellbar
-• Fixes: Alter des GPS-Fixes, OsmAnd-Bindung, Leerlauf-Ende bei offener App
+• Netz nur mit eingetragener Adresse
+• Fixes: Alter des GPS-Fixes, OsmAnd-Bindung, Leerlauf-Ende

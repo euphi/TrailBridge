@@ -22,7 +22,7 @@ firmware has to evaluate the new part. Change both only together.
 | English interface (default) and German, depending on the phone's language; also the texts to the BikeComputer | in v0.5.0 |
 | Planned routes: auto-download from the BikeLog service, import into OsmAnd, "Start in OsmAnd" | in v0.5.1-rc1; fetching and OsmAnd import tried on the device. The start did not last with the display off (ride 2027-01-01); since rc5 OsmAnd is brought to the front for it -- not checked on the device yet |
 | Ending itself when idle (no BikeComputer connected; navi mode only without real movement; 30 min by default, adjustable): saves GPS and battery | in v0.5.1-rc3; tested with unit tests only, not on the device yet |
-| Course of the route ahead (200 m) as a line on the BikeComputer, with OsmAnd too on a loaded route; "off route" from 25 m already | in v0.5.2-rc1; replayed with recorded rides, no real ride yet |
+| Course of the route ahead (200 m) as a line on the BikeComputer, with OsmAnd too on a loaded route; "off route" from 25 m already | in v0.5.1-rc6; replayed with recorded rides, no real ride yet |
 | F-Droid | v0.5.0 submitted as a PR to fdroiddata, see [FDROID.en.md](FDROID.en.md) |
 
 ## Known bugs
